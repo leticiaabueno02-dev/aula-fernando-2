@@ -28,6 +28,14 @@ const categoriaController = {
             });
 
         } catch (error) {
+            if(error.code ==='P2002'){
+                return res.status(409).json({
+                    sucesso: false,
+                     mensagem: 'Esta categroai já existe!'
+                });
+            }
+
+
             return res.status(500).json({
                 sucesso: false,
                 erro: error.message
@@ -38,10 +46,17 @@ const categoriaController = {
     // Listar categorias
     listarCategoria: async (req, res) => {
         try {
-            const categoria = await CategoriaModel.findMany();
+            const categoria = await CategoriaModel.findMany({
 
-            return res.status(200).json({
+                include:{
+                    _count: {select: { produtos:true}}
+                },
+                orderBy: {descricao: 'asc'}
+            })
+
+            return res.json({
                 sucesso: true,
+                total: categoria.length,
                 categoria
             });
 
@@ -103,13 +118,21 @@ const categoriaController = {
                 }
             });
 
-            return res.status(200).json({
+            return res.json({
                 sucesso: true,
                 mensagem: "Categoria excluída com sucesso!",
                 categoria: categoriaDeletada
             });
 
         } catch (error) {
+            if (error.code === 'P2025'){
+                return res.status(404).json({
+                    sucesso:false,
+                    mensagem:'Categoria não encontrada'});
+            }
+            if(error.code === "P2003"){
+
+            }
             return res.status(500).json({
                 sucesso: false,
                 erro: error.message
