@@ -5,7 +5,9 @@ const categoriaController = require('../controllers/categoriaController') // faz
 // ROTA POST 
 // /podutos/novo
 router.post('/novo', categoriaController.criarCategoria);
-router.get('/listar', categoriaController.listarCategoria); // post sempre cria 
+router.get('/listar', categoriaController.listarCategoria);
+router.get('/listarporId', categoriaController.listarPorId);
+// post sempre cria 
 // models, modelo de armazenamento --- representação das tabelas
 // controller controla as regras de armazenamento
 

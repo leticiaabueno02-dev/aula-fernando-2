@@ -19,7 +19,14 @@ model Produto {
   quantidade   Int
   preco        Decimal  @db.Decimal(10, 2)
   total        Decimal  @db.Decimal(10, 2)
-  criadoEm     DateTime @default(now())
+  // 1º parte do vinculo: coluna que guarda o numero (id) da categoria deste
+  categoriaId int 
+
+  // 2º parte do vinculo: conecta o campo "categoriaid" desta tabela ao "id"
+  categoria Categoria @relation(fields:[categoriaId], references: [id])
+ 
+ 
+   criadoEm     DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
   @@map("produtos")
