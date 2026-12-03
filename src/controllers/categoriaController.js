@@ -68,6 +68,22 @@ const categoriaController = {
         }
     },
 
+    listarPorId: async(req,res) => {
+        try {
+            const {id} = req.params;
+            const categoria = await CategoriaModel.findUnique({
+                where: {id: Number(id)},
+                include: {produtos: true} // traz a lista de produtos de categoria 
+            })
+            if (!categoria){
+                return res.status(400).json({ sucesso: false, mensagem: 'categoria não encontrada'})
+            }
+            return res.json ({sucesso: true, categoria});
+        } catch (error){
+            return res.status(500).json9({ sucesos: false, erro: error.mensage});
+        }
+    },
+
     // Atualizar categoria
     atualizarCategoria: async (req, res) => {
         try {
@@ -81,19 +97,13 @@ const categoriaController = {
                 });
             }
 
-            const idConvertido = Number(codigo);
-            const descricaoMaiuscula = String(descricao).toUpperCase();
 
             const categoriaAtualizada = await CategoriaModel.update({
-                where: {
-                    id: idConvertido
-                },
-                data: {
-                    descricao: descricaoMaiuscula
-                }
+                where : {id: Number(id)},
+                data: { descricao: String(descricao).toUpperCase()}
             });
 
-            return res.status(200).json({
+            return res.json({
                 sucesso: true,
                 mensagem: "Categoria atualizada com sucesso!",
                 categoria: categoriaAtualizada
@@ -129,9 +139,6 @@ const categoriaController = {
                 return res.status(404).json({
                     sucesso:false,
                     mensagem:'Categoria não encontrada'});
-            }
-            if(error.code === "P2003"){
-
             }
             return res.status(500).json({
                 sucesso: false,

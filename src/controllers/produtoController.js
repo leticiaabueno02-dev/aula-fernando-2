@@ -51,6 +51,33 @@ const produtoController = {
         }
     },
 
+    listarPorCodigo async (req,res) => {
+            try {
+                const {codigo} = req.params
+                const produto = await produtoModel.findUnique(
+                    where: {codigo: Number(codigo)},
+                    include: { categoria: true}
+                )
+            }
+            if (!produto){
+                return res.status(404).json({
+                    sucesso: false,
+                    mensagem: "Produto não encontrado"
+                })
+            }
+            catch (error){
+                return res.status(500).json({ sucesso: false, erro: error.message})
+            }
+    },
+
+    listarPorCategoria async (req, res) => {
+
+    },
+
+    listarPorNome async (req,res) => {
+
+    }
+
     atualizar: async (req, res) => {
         try {
             const codigo = Number(req.params.codigo);
